@@ -39,11 +39,9 @@ googleButton.addEventListener('click', async () => {
 
 const provider = new GoogleAuthProvider()
 try {
-const credentials = await signInWithPopup(auth, provider)
-console.log(credentials)
-
-
-alert('Welcome => ' + credentials.user.displayName, 'success')
+const credentials = await signInWithPopup(auth, provider);
+console.log(credentials);
+window.location.href = `aleluya.html?imgurl=${credentials.user.photoURL}&name=${credentials.user.displayName}`;
 
 } catch (error) { console.log(error)
 

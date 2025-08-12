@@ -1,22 +1,69 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <script src="login.js" type="module"></script>
-</head>
-<body>
-    <div class="container" style="margin: auto; align-self: center; display: flex;">
-    <b style="font-size: 80px; align-self: center; display: flex;">ALELUYA</b>
-    <img src="" alt="">
-    </div>
-    <script>
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
-import { getAnalytics } from 'https://www.gstatic.com/firebasejs/10.9.0/firebase-analytics.js';
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    alert("This is an alert message!"+credentials.user.displayName);</script>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        .profile-picture {
+            width: 5%;
+            height: auto;
+            border-radius: 30%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <b style="font-size: 80px; align-self: center; display: flex;">ALELUYA</b>
+        <br>
+
+        <script>
+            //Importante para ejecutar una vez termine de cargar la pagina
+            document.addEventListener('DOMContentLoaded', function () {
+                // Obtener los parámetros de la URL
+                const urlParams = new URLSearchParams(window.location.search);
+
+                // Obtener el displayName
+                const displayName = urlParams.get('name');
+                // Obtener la url de la imagen
+                const displayUrl = urlParams.get('imgurl');
+
+                // Actualiza el displayName
+                const displayNameElement = document.getElementById('elnombre');
+                displayNameElement.textContent = 'Welcome, ' + displayName;
+                // Actualiza la URL de la imagen
+                const profilePicture = document.getElementById('profile-picture');
+                profilePicture.src = displayUrl;
+            });
+        </script>
+
+        <script type="module" src="login.js"></script>
+
+        <b id="elnombre"></b>
+        <br>
+        <img id="profile-picture" src="" class="profile-picture">
+    </div>
 </body>
 <!--Completo?-->
+
 </html>
