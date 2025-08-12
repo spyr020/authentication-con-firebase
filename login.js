@@ -19,21 +19,38 @@ const auth = getAuth(app);
 const analytics = getAnalytics(app);
 
 // Función para iniciar sesión con Google
-function signInWithGoogle() {
+/*function signInWithGoogle() {
   const provider = new GoogleAuthProvider();
   signInWithPopup(auth, provider)
-    .then((result) => {
-      const user = result.user;
-      console.log('Usuario autenticado con Google:', user);
-      window.location.href = "aleluya.html";
+    .then(async (result) => {
+      const usuario = result.user;
+      console.log('Usuario autenticado con Google:', usuario);
+      const credentials = await signInWithGoogle(auth,provider)
     })
     .catch((error) => {
       console.error("Error al iniciar sesión con Google: ", error.message);
       alert("Error al iniciar sesión con Google: " + error.message);
     });
+}*/
+
+const googleButton = document.querySelector('#btn-google')
+
+googleButton.addEventListener('click', async () => {
+
+const provider = new GoogleAuthProvider()
+try {
+const credentials = await signInWithPopup(auth, provider)
+console.log(credentials)
+
+
+alert('Welcome => ' + credentials.user.displayName, 'success')
+
+} catch (error) { console.log(error)
+
 }
+})
+
 
 // Asignar evento al botón de Google
-document.getElementById("btn-google").addEventListener("click", signInWithGoogle);
-
+//document.getElementById("btn-google").addEventListener("click", signInWithGoogle);
 console.log('Autenticación con Google habilitada.');
